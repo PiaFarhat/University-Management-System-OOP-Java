@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Information System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <main id="loginPage" class="login-page">
+        <section class="login-panel">
+            <div class="login-brand">
+                <h1>Student Information System</h1>
+                <p>Admin Portal</p>
+            </div>
+
+            <form id="loginForm" class="login-form">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter username" autocomplete="username" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter password" autocomplete="current-password" required>
+
+                <button type="submit" class="primary-button">Login</button>
+                <p id="loginMessage" class="message error-message"></p>
+            </form>
+        </section>
+    </main>
+
+    <!-- Main Application -->
+    <div id="appPage" class="app-page hidden">
+        <header class="app-header">
+            <div class="header-title">
+                <span>Student Information System</span>
+            </div>
+
+            <div class="header-search">
+                <input type="search" id="featureSearch" placeholder="Search features, e.g. add, view, update">
+            </div>
+
+            <nav class="header-actions">
+                <button type="button" id="homeButton" class="header-link">Home</button>
+                <button type="button" id="logoutButton" class="header-link logout-link">Logout</button>
+            </nav>
+        </header>
+
+        <div class="app-shell">
+            <aside class="sidebar">
+                <button type="button" class="menu-item active" data-section="dashboardSection">&#8962; Home</button>
+                <button type="button" class="menu-item" data-section="addSection">+ Add Student</button>
+                <button type="button" class="menu-item" data-section="viewSection">&#9776; View Students</button>
+                <button type="button" class="menu-item" data-section="searchSection">&#8981; Search Student</button>
+                <button type="button" class="menu-item" data-section="updateSection">&#9998; Update Student</button>
+                <button type="button" class="menu-item" data-section="deleteSection">&#128465; Delete Student</button>
+            </aside>
+
+            <main class="content">
+                <section id="dashboardSection" class="page-section active-section">
+                    <div class="section-heading">
+                        <h2>Dashboard</h2>
+                        <p>Choose a student management action.</p>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <button type="button" class="dashboard-card" data-section="addSection">
+                            <span class="card-icon">+</span>
+                            <strong>Add Student</strong>
+                            <small>Create a new student record.</small>
+                        </button>
+                        <button type="button" class="dashboard-card" data-section="viewSection">
+                            <span class="card-icon">&#9776;</span>
+                            <strong>View Students</strong>
+                            <small>Display all saved students.</small>
+                        </button>
+                        <button type="button" class="dashboard-card" data-section="searchSection">
+                            <span class="card-icon">&#8981;</span>
+                            <strong>Search Student</strong>
+                            <small>Find one student by ID.</small>
+                        </button>
+                        <button type="button" class="dashboard-card" data-section="updateSection">
+                            <span class="card-icon">&#9998;</span>
+                            <strong>Update Student</strong>
+                            <small>Edit an existing student.</small>
+                        </button>
+                        <button type="button" class="dashboard-card" data-section="deleteSection">
+                            <span class="card-icon">&#128465;</span>
+                            <strong>Delete Student</strong>
+                            <small>Remove a student by ID.</small>
+                        </button>
+                    </div>
+                </section>
+
+                <section id="addSection" class="page-section">
+                    <div class="section-heading">
+                        <h2>Add Student</h2>
+                        <p>Enter the student details below.</p>
+                    </div>
+
+                    <form id="addStudentForm" class="form-grid">
+                        <div class="form-group">
+                            <label for="addName">Name</label>
+                            <input type="text" id="addName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="addAge">Age</label>
+                            <input type="number" id="addAge" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="addMajor">Major</label>
+                            <input type="text" id="addMajor" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="addCourse">Course</label>
+                            <input type="text" id="addCourse" required>
+                        </div>
+                        <button type="submit" class="primary-button">+ Add Student</button>
+                    </form>
+                    <p id="addMessage" class="message"></p>
+                </section>
+
+                <section id="viewSection" class="page-section">
+                    <div class="section-heading row-heading">
+                        <div>
+                            <h2>View Students</h2>
+                            <p>All students stored in MongoDB.</p>
+                        </div>
+                        <button type="button" id="refreshStudentsButton" class="secondary-button">&#10227; Refresh</button>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Age</th>
+                                    <th>Major</th>
+                                    <th>Course</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentsTableBody">
+                                <tr>
+                                    <td colspan="5">No students loaded yet.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p id="viewMessage" class="message"></p>
+                </section>
+
+                <section id="searchSection" class="page-section">
+                    <div class="section-heading">
+                        <h2>Search Student</h2>
+                        <p>Search for a student using the MongoDB ID.</p>
+                    </div>
+
+                    <form id="searchStudentForm" class="single-line-form">
+                        <input type="text" id="searchId" placeholder="Enter student ID" required>
+                        <button type="submit" class="primary-button">&#8981; Search</button>
+                    </form>
+
+                    <div id="searchResult" class="result-box hidden"></div>
+                    <p id="searchMessage" class="message"></p>
+                </section>
+
+                <section id="updateSection" class="page-section">
+                    <div class="section-heading">
+                        <h2>Update Student</h2>
+                        <p>Enter the student ID and the new information.</p>
+                    </div>
+
+                    <form id="updateStudentForm" class="form-grid">
+                        <div class="form-group full-width">
+                            <label for="updateId">Student ID</label>
+                            <input type="text" id="updateId" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="updateName">Name</label>
+                            <input type="text" id="updateName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="updateAge">Age</label>
+                            <input type="number" id="updateAge" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="updateMajor">Major</label>
+                            <input type="text" id="updateMajor" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="updateCourse">Course</label>
+                            <input type="text" id="updateCourse" required>
+                        </div>
+                        <button type="submit" class="primary-button">&#9998; Update Student</button>
+                    </form>
+                    <p id="updateMessage" class="message"></p>
+                </section>
+
+                <section id="deleteSection" class="page-section">
+                    <div class="section-heading">
+                        <h2>Delete Student</h2>
+                        <p>Delete a student record using the ID.</p>
+                    </div>
+
+                    <form id="deleteStudentForm" class="single-line-form">
+                        <input type="text" id="deleteId" placeholder="Enter student ID" required>
+                        <button type="submit" class="danger-button">&#128465; Delete</button>
+                    </form>
+                    <p id="deleteMessage" class="message"></p>
+                </section>
+            </main>
+        </div>
+
+        <footer class="footer">
+            <p>&copy; 2026 Student Information System. All rights reserved.</p>
+            <p>Email: admin@sis.com | Phone: +961 00 000 000</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
